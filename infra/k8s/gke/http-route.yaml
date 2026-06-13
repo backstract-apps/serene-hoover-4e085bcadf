@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: serene-hoover-4e085bcadf-route
+  namespace: apps-release
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-west-2-backstractelb-ee5409-coll-4c21658e27484cc88c2bf7b76a2ca2fd
+      backendRefs:
+        - name: serene-hoover-4e085bcadf-srv
+          port: 80

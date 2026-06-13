@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: serene-hoover-4e085bcadf-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-ee5409-coll-4c21658e27484cc88c2bf7b76a2ca2fd/ # e.g. /infallible-naveen-... serene-hoover-4e085bcadf/
+  scaleTargetRef:
+    name: serene-hoover-4e085bcadf-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: serene-hoover-4e085bcadf-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: serene-hoover-4e085bcadf-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: serene-hoover-4e085bcadf
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
